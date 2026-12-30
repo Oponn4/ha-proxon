@@ -1003,7 +1003,7 @@ Holding-Register 620–859 enthalten die NBE-Raumnamen als **Packed ASCII** (2 Z
 | Parameter | Wert |
 |-----------|------|
 | Protokoll | Modbus RTU-over-TCP |
-| Host | 10.42.20.2:502 |
+| Host | 10.42.22.2:502 |
 | Slave ID | 41 |
 | Baudrate | 19200 Bd (Werkseinstellung) |
 | Datenbits | 8 |

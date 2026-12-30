@@ -12,7 +12,7 @@ möglicherweise fehl und landen als `null` im Dump. Der Simulator bekommt für
 sie Ersatzwerte — das ist der Preis dafür, die Anlage nicht anzufassen.
 
 Aufruf:
-    python tools/dump_registers.py --host 10.42.20.2 --out proxon_dump.json
+    python tools/dump_registers.py --host 10.42.22.2 --out proxon_dump.json
 """
 from __future__ import annotations
 
@@ -67,7 +67,7 @@ async def read_block(
 
 async def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--host", default="10.42.20.2")
+    parser.add_argument("--host", default="10.42.22.2")
     parser.add_argument("--port", type=int, default=502)
     parser.add_argument("--slave", type=int, default=41)
     parser.add_argument("--out", default="proxon_dump.json")
