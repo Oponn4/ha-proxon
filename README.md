@@ -107,7 +107,7 @@ Damit Schreibpfade nicht an der laufenden Wärmepumpe ausprobiert werden müssen
 
 ```bash
 # 1. Registerabzug der echten Anlage — ausschließlich lesend
-python tools/dump_registers.py --host 10.42.20.2 --out proxon_dump.json
+python tools/dump_registers.py --host 10.42.22.2 --out proxon_dump.json
 
 # 2. Simulator starten (spricht RTU-over-TCP wie der USR-Adapter)
 python tools/proxon_sim.py --dump proxon_dump.json --port 5020
