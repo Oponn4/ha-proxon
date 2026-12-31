@@ -15,6 +15,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .const import DOMAIN
 from .coordinator import ProxonCoordinator
 from .entity import DEVICE_FWT, DEVICE_T300, ProxonEntity
+from .kompressor import DATA_KEY as KOMPRESSOR_DATA_KEY, kompressor_laeuft
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -35,7 +36,9 @@ BINARY_SENSORS: tuple[ProxonBinarySensorDescription, ...] = (
     ),
     ProxonBinarySensorDescription(
         key="kompressor_aktiv",
-        data_key="kompressor_status",
+        # Nicht Register 162 „Status Kompressor": das steht auf 1, wenn der
+        # Verdichter STEHT. Quelle ist die Drehzahl, siehe kompressor.py.
+        data_key=KOMPRESSOR_DATA_KEY,
         name="Kompressor aktiv",
         device_class=BinarySensorDeviceClass.RUNNING,
         on_value=1,
@@ -165,6 +168,8 @@ class ProxonBinarySensor(ProxonEntity, BinarySensorEntity):
 
     @property
     def is_on(self) -> bool | None:
+        if self.entity_description.key == "kompressor_aktiv":
+            return kompressor_laeuft(self.coordinator.data)
         data_key = self.entity_description.data_key or self.entity_description.key
         val = self.coordinator.data.get(data_key)
         if val is None:

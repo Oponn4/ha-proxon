@@ -17,6 +17,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .const import CONF_ROOMS, DOMAIN
 from .coordinator import ProxonCoordinator
 from .entity import DEVICE_FWT, ProxonEntity
+from .kompressor import kompressor_laeuft
 
 # NBE offset register is int16; pymodbus write_register expects uint16.
 def _offset_to_raw(offset: int) -> int:
@@ -122,10 +123,10 @@ class ProxonRoomClimate(ProxonEntity, ClimateEntity):
     def hvac_action(self) -> HVACAction | None:
         if self.hvac_mode == HVACMode.OFF:
             return HVACAction.OFF
-        running = self.coordinator.data.get("kompressor_status")
+        running = kompressor_laeuft(self.coordinator.data)
         if running is None:
             return None
-        if int(running) == 1:
+        if running:
             ventil = self.coordinator.data.get("vierwege_ventil")
             return HVACAction.COOLING if (ventil is not None and int(ventil) == 1) else HVACAction.HEATING
         rpm = self.coordinator.data.get("drehzahl_zuluft")
@@ -207,10 +208,10 @@ class ProxonZoneClimate(ProxonEntity, ClimateEntity):
     def hvac_action(self) -> HVACAction | None:
         if self.hvac_mode == HVACMode.OFF:
             return HVACAction.OFF
-        running = self.coordinator.data.get("kompressor_status")
+        running = kompressor_laeuft(self.coordinator.data)
         if running is None:
             return None
-        if int(running) == 1:
+        if running:
             ventil = self.coordinator.data.get("vierwege_ventil")
             return HVACAction.COOLING if (ventil is not None and int(ventil) == 1) else HVACAction.HEATING
         rpm = self.coordinator.data.get("drehzahl_zuluft")
