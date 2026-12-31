@@ -56,6 +56,8 @@ FWT_INPUT_REGISTERS: dict[str, ModbusRegister] = {
     "t5_vorverdampfer": ModbusRegister(175, REG_INPUT, "T5 VorVerdampfer", "°C", 100, "int16", min_raw=-4000, max_raw=6000),
     "t6_verdampfer": ModbusRegister(176, REG_INPUT, "T6 Verdampfer", "°C", 100, "int16", min_raw=-4000, max_raw=6000),
     "t7_abluft": ModbusRegister(196, REG_INPUT, "T7 Abluft", "°C", 100, "uint16", min_raw=0, max_raw=6000),
+    # T12 „Vor Kondensator": Zuluft nach dem Wärmetauscher, vor dem Nachheizen.
+    "t12_vor_kondensator": ModbusRegister(178, REG_INPUT, "T12 Vor Kondensator", "°C", 100, "int16", min_raw=-3000, max_raw=6000),
     "t13_kompressor": ModbusRegister(180, REG_INPUT, "T13 Kompressor", "°C", 100, "uint16", min_raw=0, max_raw=15000),
     "t21_zone1": ModbusRegister(263, REG_INPUT, "T2.1 Zonentemperatur 1 (EG)", "°C", 100, "uint16", min_raw=0, max_raw=6000),
     "t22_zone2": ModbusRegister(264, REG_INPUT, "T2.2 Zonentemperatur 2 (OG)", "°C", 100, "uint16", min_raw=0, max_raw=6000),
@@ -73,6 +75,10 @@ FWT_INPUT_REGISTERS: dict[str, ModbusRegister] = {
     "stufe_zuluft": ModbusRegister(154, REG_INPUT, "Ventilator Stufe Zuluft", "", 1, "int16"),
     "drehzahl_zuluft": ModbusRegister(0, REG_INPUT, "Drehzahl Zuluft", "rpm", 1, "int16"),
     "stufe_abluft": ModbusRegister(211, REG_INPUT, "Ventilator Stufe Abluft", "", 1, "int16"),
+    # Registerliste: „Akt.Ventilator Spannung", Volt. Die Werte (Stufe 2: 34/35,
+    # Stufe 3: 49/50) sind aber die Stufen-Prozente der Einregulierung -> %.
+    "ansteuerung_zuluft": ModbusRegister(155, REG_INPUT, "Ventilator Ansteuerung Zuluft", "%", 100, "uint16", min_raw=0, max_raw=10000),
+    "ansteuerung_abluft": ModbusRegister(156, REG_INPUT, "Ventilator Ansteuerung Abluft", "%", 100, "uint16", min_raw=0, max_raw=10000),
     "drehzahl_abluft": ModbusRegister(1, REG_INPUT, "Drehzahl Abluft", "rpm", 1, "int16"),
 
     # Power
