@@ -62,6 +62,12 @@
   },
   "entity": {
     "sensor": {
+      "ansteuerung_abluft": {
+        "name": "Ventilator Ansteuerung Abluft"
+      },
+      "ansteuerung_zuluft": {
+        "name": "Ventilator Ansteuerung Zuluft"
+      },
       "co2_sensor1": {
         "name": "CO₂"
       },
@@ -124,6 +130,12 @@
       },
       "stufe_abluft": {
         "name": "Ventilator Stufe Abluft"
+      },
+      "stufe_zuluft": {
+        "name": "Ventilator Stufe Zuluft"
+      },
+      "t12_vor_kondensator": {
+        "name": "Temperatur T12 vor Kondensator"
       },
       "t13_kompressor": {
         "name": "Temperatur T13 Kompressor"
@@ -211,6 +223,9 @@
       },
       "wp_kuehlschwelle": {
         "name": "WP Kühlschwelle"
+      },
+      "wp_temperaturhub": {
+        "name": "Temperaturhub Wärmepumpe"
       }
     },
     "binary_sensor": {

@@ -14,6 +14,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     PERCENTAGE,
     REVOLUTIONS_PER_MINUTE,
+    EntityCategory,
     UnitOfPower,
     UnitOfRatio,
     UnitOfTemperature,
@@ -71,6 +72,21 @@ SENSORS: tuple[ProxonSensorDescription, ...] = (
         device_class=SensorDeviceClass.TEMPERATURE,
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+    ),
+    ProxonSensorDescription(
+        key="t12_vor_kondensator", data_key="t12_vor_kondensator", name="Temperatur T12 Vor Kondensator",
+        device_class=SensorDeviceClass.TEMPERATURE,
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+    ),
+    ProxonSensorDescription(
+        # T1 − T12, siehe waermepumpe.py. Kelvin ohne device_class: eine
+        # Temperaturdifferenz darf HA nicht wie eine absolute Temperatur umrechnen.
+        key="wp_temperaturhub", data_key="wp_temperaturhub", name="Temperaturhub Wärmepumpe",
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=UnitOfTemperature.KELVIN,
+        suggested_display_precision=1,
+        icon="mdi:thermometer-chevron-up",
     ),
     ProxonSensorDescription(
         key="t13_kompressor", data_key="t13_kompressor", name="Temperatur T13 Kompressor",
@@ -146,10 +162,31 @@ SENSORS: tuple[ProxonSensorDescription, ...] = (
         entity_registry_enabled_default=False,
     ),
     ProxonSensorDescription(
+        key="stufe_zuluft", data_key="stufe_zuluft", name="Ventilator Stufe Zuluft",
+        state_class=SensorStateClass.MEASUREMENT,
+        icon="mdi:fan",
+    ),
+    ProxonSensorDescription(
+        # Seit v0.7.0 standardmäßig an. Bestehende Installationen behalten den
+        # deaktivierten Registereintrag und schalten ihn einmal von Hand ein.
         key="stufe_abluft", data_key="stufe_abluft", name="Ventilator Stufe Abluft",
         state_class=SensorStateClass.MEASUREMENT,
         icon="mdi:fan",
-        entity_registry_enabled_default=False,
+    ),
+    ProxonSensorDescription(
+        # Registerliste sagt „Spannung" in Volt; die Werte sind die Stufen-Prozente.
+        key="ansteuerung_zuluft", data_key="ansteuerung_zuluft", name="Ventilator Ansteuerung Zuluft",
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=PERCENTAGE,
+        icon="mdi:fan-chevron-up",
+        entity_category=EntityCategory.DIAGNOSTIC,
+    ),
+    ProxonSensorDescription(
+        key="ansteuerung_abluft", data_key="ansteuerung_abluft", name="Ventilator Ansteuerung Abluft",
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=PERCENTAGE,
+        icon="mdi:fan-chevron-down",
+        entity_category=EntityCategory.DIAGNOSTIC,
     ),
     ProxonSensorDescription(
         key="t9_aussenluft", data_key="t9_aussenluft", name="Temperatur T09 Außenluft vor EWT",

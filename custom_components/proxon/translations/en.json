@@ -62,6 +62,12 @@
   },
   "entity": {
     "sensor": {
+      "ansteuerung_abluft": {
+        "name": "Extract fan control"
+      },
+      "ansteuerung_zuluft": {
+        "name": "Supply fan control"
+      },
       "co2_sensor1": {
         "name": "CO₂"
       },
@@ -124,6 +130,12 @@
       },
       "stufe_abluft": {
         "name": "Extract fan stage"
+      },
+      "stufe_zuluft": {
+        "name": "Supply fan stage"
+      },
+      "t12_vor_kondensator": {
+        "name": "Temperature T12 before condenser"
       },
       "t13_kompressor": {
         "name": "Compressor temperature T13"
@@ -211,6 +223,9 @@
       },
       "wp_kuehlschwelle": {
         "name": "Heat pump cooling threshold"
+      },
+      "wp_temperaturhub": {
+        "name": "Heat pump temperature lift"
       }
     },
     "binary_sensor": {

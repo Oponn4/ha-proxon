@@ -32,10 +32,13 @@ Vollständige Register-Referenz für die HA Custom Integration.
 | 48 | error_status1 | Bit | Bit1=Filtertausch fällig |
 | 49–51 | error_status2–4 | Bit | |
 | 154 | stufe_zuluft | — | |
+| 155 | ansteuerung_zuluft | % | Registerliste: „Spannung“ in Volt. Werte (Stufe 2: 34, Stufe 3: 49) sind die Stufen-Prozente, deshalb % (v0.7.0) |
+| 156 | ansteuerung_abluft | % | wie 155 (Stufe 2: 35, Stufe 3: 50) |
 | 162 | kompressor_status | — | Nicht „läuft": 1 = Verdichter steht, 0 = läuft bzw. läuft aus (gemessen 2026-12-31). „Kompressor aktiv" nutzt seit v0.6.9 die Drehzahl (190). |
 | 171 | kompressor_leistung | % | |
 | 175 | t5_vorverdampfer | °C | |
 | 176 | t6_verdampfer | °C | |
+| 178 | t12_vor_kondensator | °C | Zuluft nach Wärmetauscher, vor Kondensator (v0.7.0). Abgeleitet: `wp_temperaturhub` = T1 − T12 in K |
 | 180 | t13_kompressor | °C | |
 | 190 | kompressor_drehzahl | rpm | |
 | 195–198 | t1/t3/t4/t7 | °C | Temperaturen |

@@ -44,6 +44,7 @@ from .const import (
 )
 from .optimistic import OptimisticCache
 from .schreiben import schreiben_mit_wiederholung
+from .waermepumpe import temperaturhub
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -155,6 +156,10 @@ class ProxonCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         data["filter_wechsel_faellig"] = self.device.fwt_input.filter_wechsel_faellig
         data["geraetefilter_remaining_days"] = (
             self.device.fwt_holding.geraetefilter_remaining_days
+        )
+
+        data["wp_temperaturhub"] = temperaturhub(
+            data.get("t1_zuluft"), data.get("t12_vor_kondensator")
         )
 
         # NBE: die Plattformen greifen über den physischen Index zu.
