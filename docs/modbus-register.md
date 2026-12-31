@@ -32,7 +32,7 @@ Vollständige Register-Referenz für die HA Custom Integration.
 | 48 | error_status1 | Bit | Bit1=Filtertausch fällig |
 | 49–51 | error_status2–4 | Bit | |
 | 154 | stufe_zuluft | — | |
-| 162 | kompressor_status | — | |
+| 162 | kompressor_status | — | Nicht „läuft": 1 = Verdichter steht, 0 = läuft bzw. läuft aus (gemessen 2026-12-31). „Kompressor aktiv" nutzt seit v0.6.9 die Drehzahl (190). |
 | 171 | kompressor_leistung | % | |
 | 175 | t5_vorverdampfer | °C | |
 | 176 | t6_verdampfer | °C | |
